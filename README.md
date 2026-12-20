@@ -15,6 +15,7 @@ ChargeGap Germany is an end-to-end data science project by **Dhakshitha Mohan Ra
 - [What each command does](#what-each-command-does)
 - [The dashboard](#the-dashboard)
 - [Results on the sample](#results-on-the-sample)
+- [Technical walkthrough](docs/technical_walkthrough.md)
 - [Architecture](#architecture)
 - [Project structure](#project-structure)
 - [Using real data](#using-real-data)
@@ -195,6 +196,8 @@ The production model is picked automatically on target years up to 2021 only. It
 **The main score does not beat the simple baselines on this sample**: 6.3 points behind EVs-per-charger (95% CI −28.9 to +13.3). Its absolute-gap term favours large cities, while the outcome rewards fast relative growth. Other findings: rankings are robust to the weights (median top-20 overlap 90% over 243 settings); rural and urban districts get the same mean rank; the ranking agrees moderately with an EU AFIR-based ranking (Spearman 0.50); and the worst forecasts come from the 2024 subsidy change, fleet purchases, a data error and S-curve slow-downs.
 
 **Budget:** the next 100 fast chargers are spread over 40 districts (most go to Berlin, Bremen and Region Hannover), adding 15 MW for €12 M under the stated cost assumptions. See [docs/decision_brief.md](docs/decision_brief.md) and [docs/model_card.md](docs/model_card.md).
+
+For a phase-by-phase technical explanation (formulas, algorithms, design choices and results), read [docs/technical_walkthrough.md](docs/technical_walkthrough.md).
 
 ## Architecture
 
