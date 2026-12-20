@@ -1,0 +1,23 @@
+{
+  "chargers": 100,
+  "kw_added": 15000.0,
+  "cost_eur": 12000000.0,
+  "kw_per_million_eur": 1250.0,
+  "districts_served": 40,
+  "population_in_served_districts": 15410592,
+  "districts_leaving_top_list": [
+    "01060",
+    "03403",
+    "06535",
+    "06611",
+    "09272",
+    "09780",
+    "12073",
+    "13075",
+    "15002",
+    "15081",
+    "16061"
+  ],
+  "total_gap_kw_before": 1015772.51480219,
+  "total_gap_kw_after": 1000772.51480219
+}

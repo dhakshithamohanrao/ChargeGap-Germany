@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#0f766e"
+chartCategoricalColors = ["#0f766e", "#f59e0b", "#6366f1", "#ef4444", "#64748b"]
+
+[server]
+headless = true

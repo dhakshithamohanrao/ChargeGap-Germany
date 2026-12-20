@@ -1,0 +1,30 @@
+{
+  "main_model": "gbm_spatial",
+  "selection_window_end": 2021,
+  "table": [
+    {
+      "model": "gbm_spatial",
+      "selection_wape": 0.08845997251150728
+    },
+    {
+      "model": "logistic",
+      "selection_wape": 0.0899675613882975
+    },
+    {
+      "model": "gbm",
+      "selection_wape": 0.09120676944261054
+    },
+    {
+      "model": "ensemble",
+      "selection_wape": 0.09464826438433037
+    },
+    {
+      "model": "hierarchical",
+      "selection_wape": 0.10593304581235506
+    },
+    {
+      "model": "log_trend",
+      "selection_wape": 0.1398728694372822
+    }
+  ]
+}

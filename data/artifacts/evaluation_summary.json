@@ -1,0 +1,117 @@
+{
+  "retrospective": [
+    {
+      "variant": "baseline_b_kw_per_ev",
+      "hit_rate": 0.7555555555555555,
+      "ci_low": 0.5333333333333333,
+      "ci_high": 0.9555555555555556
+    },
+    {
+      "variant": "ablation_naive_forecast",
+      "hit_rate": 0.6888888888888888,
+      "ci_low": 0.4444444444444444,
+      "ci_high": 0.9111111111111111
+    },
+    {
+      "variant": "baseline_a_evs_per_charger",
+      "hit_rate": 0.6444444444444444,
+      "ci_low": 0.39999999999999997,
+      "ci_high": 0.8666666666666667
+    },
+    {
+      "variant": "method2_housing",
+      "hit_rate": 0.6444444444444444,
+      "ci_low": 0.37777777777777777,
+      "ci_high": 0.8444444444444444
+    },
+    {
+      "variant": "ablation_no_corridor",
+      "hit_rate": 0.6222222222222222,
+      "ci_low": 0.37777777777777777,
+      "ci_high": 0.8444444444444444
+    },
+    {
+      "variant": "method1_raw_ev",
+      "hit_rate": 0.6222222222222222,
+      "ci_low": 0.35555555555555557,
+      "ci_high": 0.8444444444444444
+    },
+    {
+      "variant": "ablation_no_housing",
+      "hit_rate": 0.6,
+      "ci_low": 0.3333333333333333,
+      "ci_high": 0.8444444444444444
+    },
+    {
+      "variant": "ablation_no_commuting",
+      "hit_rate": 0.5777777777777778,
+      "ci_low": 0.3111111111111111,
+      "ci_high": 0.8222222222222223
+    },
+    {
+      "variant": "ablation_no_ac_dc_split",
+      "hit_rate": 0.5333333333333333,
+      "ci_low": 0.26666666666666666,
+      "ci_high": 0.7777777777777777
+    },
+    {
+      "variant": "method3_main",
+      "hit_rate": 0.5333333333333333,
+      "ci_low": 0.26666666666666666,
+      "ci_high": 0.7777777777777778
+    },
+    {
+      "variant": "random",
+      "hit_rate": 0.39735555555555563,
+      "ci_low": 0.20000000000000004,
+      "ci_high": 0.6005555555555525
+    }
+  ],
+  "main_vs_baseline_a": {
+    "a": "method3_main",
+    "b": "baseline_a_evs_per_charger",
+    "mean_diff": -0.06333333333333334,
+    "ci_low": -0.2888888888888889,
+    "ci_high": 0.13333333333333333,
+    "p_value_a_not_better": 0.72
+  },
+  "sensitivity": {
+    "settings": 243,
+    "spearman_min": 0.7988846596441532,
+    "spearman_median": 0.9437524500815639,
+    "top_overlap_min": 0.45,
+    "top_overlap_median": 0.9
+  },
+  "afir_benchmark": {
+    "spearman_rank_correlation": 0.49660466116162316,
+    "top_overlap": 0.5,
+    "districts_meeting_afir": 0,
+    "national_afir_required_mw": 3732.137884948792,
+    "national_existing_mw": 681.609,
+    "national_chargegap_required_mw": 1697.3815148021895,
+    "only_in_ours": [
+      "03101",
+      "03241",
+      "03403",
+      "04011",
+      "05113",
+      "06611",
+      "11000",
+      "14713",
+      "15002",
+      "16053"
+    ],
+    "only_in_afir": [
+      "01058",
+      "03355",
+      "03459",
+      "07340",
+      "08425",
+      "09184",
+      "09188",
+      "09475",
+      "13076",
+      "16070"
+    ]
+  }
+}
