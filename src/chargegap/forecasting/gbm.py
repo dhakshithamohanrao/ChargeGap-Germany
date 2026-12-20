@@ -28,8 +28,7 @@ def roll_forward(model, feat: pd.DataFrame, cutoff: int, max_h: int) -> pd.DataF
         X = state[getattr(model, "feature_list_", MODEL_FEATURES)].copy()
         g = model.predict(X)
         new_ev = state["ev"].to_numpy() * np.exp(g)
-        out.append(pd.DataFrame({"district_id": state["district_id"].to_numpy(), "year": cutoff + h,
-                                 "q50": new_ev, "pred_growth": g}))
+        out.append(pd.DataFrame({"district_id": state["district_id"].to_numpy(), "year": cutoff + h, "q50": new_ev, "pred_growth": g}))
         # update the dynamic features
         state["growth_3"] = state["growth_2"]
         state["growth_2"] = state["growth_1"]
@@ -44,8 +43,7 @@ def roll_forward(model, feat: pd.DataFrame, cutoff: int, max_h: int) -> pd.DataF
     return pd.concat(out, ignore_index=True)
 
 
-def gbm_forecast(feat: pd.DataFrame, cutoff: int, horizons: list[int], params: dict, seed: int,
-                 features: list[str] = MODEL_FEATURES):
+def gbm_forecast(feat: pd.DataFrame, cutoff: int, horizons: list[int], params: dict, seed: int, features: list[str] = MODEL_FEATURES):
     model = train_gbm(feat, cutoff, params, seed, features)
     fc = roll_forward(model, feat, cutoff, max(horizons))
     return fc[fc["year"].isin([cutoff + h for h in horizons])].reset_index(drop=True), model

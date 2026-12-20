@@ -18,7 +18,16 @@ def bias_check(scores: pd.DataFrame, districts: pd.DataFrame, fc_bt: pd.DataFram
     rows = []
     for col in ("district_type", "thin_data"):
         for grp, g in d.groupby(col):
-            rows.append({"split": col, "group": grp, "districts": len(g), "mean_rank": g["rank"].mean(),
-                         "share_in_top": (g["rank"] <= top_n).mean(), "expected_share": top_n / len(d),
-                         "forecast_mape_h1": g["ape"].mean(), "forecast_bias_h1": g["signed_pe"].mean()})
+            rows.append(
+                {
+                    "split": col,
+                    "group": grp,
+                    "districts": len(g),
+                    "mean_rank": g["rank"].mean(),
+                    "share_in_top": (g["rank"] <= top_n).mean(),
+                    "expected_share": top_n / len(d),
+                    "forecast_mape_h1": g["ape"].mean(),
+                    "forecast_bias_h1": g["signed_pe"].mean(),
+                }
+            )
     return pd.DataFrame(rows)

@@ -11,9 +11,18 @@ from chargegap.features.housing import housing_features
 from chargegap.features.spatial import spatial_lag
 
 MODEL_FEATURES = [
-    "log_ev", "ev_share", "growth_1", "growth_2", "growth_3",
-    "income_k", "apartment_share", "net_commuter_ratio", "corridor_index",
-    "chargers_per_1k_ev", "dc_kw_share", "years_since_first",
+    "log_ev",
+    "ev_share",
+    "growth_1",
+    "growth_2",
+    "growth_3",
+    "income_k",
+    "apartment_share",
+    "net_commuter_ratio",
+    "corridor_index",
+    "chargers_per_1k_ev",
+    "dc_kw_share",
+    "years_since_first",
 ]
 SPATIAL_FEATURES = MODEL_FEATURES + ["spatial_growth_1"]
 

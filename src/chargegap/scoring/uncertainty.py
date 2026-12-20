@@ -8,8 +8,9 @@ from chargegap.scoring.demand import MAIN, Method
 from chargegap.scoring.gap_score import gap_scores
 
 
-def rank_stability(context: pd.DataFrame, draws: pd.DataFrame, weights: dict, demand_cfg: dict,
-                   top_n: int, method: Method = MAIN) -> pd.DataFrame:
+def rank_stability(
+    context: pd.DataFrame, draws: pd.DataFrame, weights: dict, demand_cfg: dict, top_n: int, method: Method = MAIN
+) -> pd.DataFrame:
     """context: one row per district (supply + features). draws: district_id, draw, ev.
     Returns per district: share of draws in the top N, and score/rank quantiles."""
     df = draws.merge(context.drop(columns=["ev"], errors="ignore"), on="district_id")

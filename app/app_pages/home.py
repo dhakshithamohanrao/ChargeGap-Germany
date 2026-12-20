@@ -17,20 +17,32 @@ retro = {r["variant"]: r["hit_rate"] for r in ev["retrospective"]}
 
 with st.container(horizontal=True):
     st.metric("Districts analysed", f"{s['district_id'].nunique()}", border=True)
-    st.metric(f"Missing public capacity {year}", f"{(s['gap_ac_kw'].clip(lower=0) + s['gap_dc_kw'].clip(lower=0)).sum() / 1000:,.0f} MW", border=True)
+    st.metric(
+        f"Missing public capacity {year}",
+        f"{(s['gap_ac_kw'].clip(lower=0) + s['gap_dc_kw'].clip(lower=0)).sum() / 1000:,.0f} MW",
+        border=True,
+    )
     st.metric("Next 100 chargers add", f"{impact['kw_added'] / 1000:,.1f} MW", border=True)
-    st.metric("Retrospective hit rate (main)", f"{retro['method3_main']:.0%}",
-              delta=f"{retro['method3_main'] - retro['random']:+.0%} vs random", border=True)
+    st.metric(
+        "Retrospective hit rate (main)",
+        f"{retro['method3_main']:.0%}",
+        delta=f"{retro['method3_main'] - retro['random']:+.0%} vs random",
+        border=True,
+    )
 
 st.subheader("Top 10 gap districts", anchor=False)
 top = s.nsmallest(10, "rank")[["rank", "name", "state", "gap_score", "rank_stability", "top_drivers"]]
 st.dataframe(
-    top, hide_index=True,
+    top,
+    hide_index=True,
     column_config={
         "rank": st.column_config.NumberColumn("Rank"),
-        "name": "District", "state": "State",
+        "name": "District",
+        "state": "State",
         "gap_score": st.column_config.ProgressColumn("Gap score", min_value=-1.0, max_value=1.0, format="%.2f"),
-        "rank_stability": st.column_config.ProgressColumn("In top 20 across forecast draws", format="percent", min_value=0.0, max_value=1.0),
+        "rank_stability": st.column_config.ProgressColumn(
+            "In top 20 across forecast draws", format="percent", min_value=0.0, max_value=1.0
+        ),
         "top_drivers": "Top drivers",
     },
     alt=f"Ten districts with the largest public charging gap in {year}",

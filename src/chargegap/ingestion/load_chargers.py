@@ -10,7 +10,7 @@ from chargegap.utils.logger import get_logger
 log = get_logger("chargegap.ingestion.chargers")
 
 DC_PLUGS = ("CCS", "CHAdeMO", "DC")
-MAX_KW = 400.0   # above this a value is treated as a data error
+MAX_KW = 400.0  # above this a value is treated as a data error
 DC_MIN_KW = 50.0  # >= 50 kW counts as fast (DC) charging when the plug is unknown
 
 

@@ -7,8 +7,10 @@ import re
 
 from fpdf import FPDF
 
-DISCLAIMER = ("Learning and portfolio project. Scores are statistical estimates; they measure charging availability, "
-              "not utilization, do not assess grid capacity, and are not investment, planning or legal advice.")
+DISCLAIMER = (
+    "Learning and portfolio project. Scores are statistical estimates; they measure charging availability, "
+    "not utilization, do not assess grid capacity, and are not investment, planning or legal advice."
+)
 
 
 def _n(x: float) -> str:
@@ -64,9 +66,15 @@ def district_pdf(r, n_districts: int, forecast_rows) -> bytes:
     pdf.set_font("Helvetica", "B", 12)
     pdf.cell(0, 8, "Key numbers", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
-    rows = [("Gap score", f"{r['gap_score']:.2f}"), ("AC gap score", f"{r['gap_ac']:.2f}"), ("DC gap score", f"{r['gap_dc']:.2f}"),
-            ("Missing AC capacity", f"{max(r['gap_ac_kw'], 0):,.0f} kW"), ("Missing DC capacity", f"{max(r['gap_dc_kw'], 0):,.0f} kW"),
-            ("Apartment share", f"{r['apartment_share']:.0%}"), ("Population", f"{r['population']:,.0f}")]
+    rows = [
+        ("Gap score", f"{r['gap_score']:.2f}"),
+        ("AC gap score", f"{r['gap_ac']:.2f}"),
+        ("DC gap score", f"{r['gap_dc']:.2f}"),
+        ("Missing AC capacity", f"{max(r['gap_ac_kw'], 0):,.0f} kW"),
+        ("Missing DC capacity", f"{max(r['gap_dc_kw'], 0):,.0f} kW"),
+        ("Apartment share", f"{r['apartment_share']:.0%}"),
+        ("Population", f"{r['population']:,.0f}"),
+    ]
     for k, v in rows:
         pdf.cell(70, 6, k, border=1)
         pdf.cell(60, 6, v, border=1, new_x="LMARGIN", new_y="NEXT")

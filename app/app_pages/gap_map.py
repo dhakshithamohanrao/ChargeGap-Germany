@@ -19,13 +19,28 @@ d["b"] = (120 - 90 * t).astype(int)
 d["radius"] = 6000 + 14000 * (d["req_ac_kw"] + d["req_dc_kw"]).rank(pct=True)
 d["value"] = v.round(2)
 
-layer = pdk.Layer("ScatterplotLayer", d, get_position=["lon", "lat"], get_fill_color=["r", "g", "b", 200],
-                  get_radius="radius", pickable=True, stroked=True, get_line_color=[255, 255, 255], line_width_min_pixels=1)
-st.pydeck_chart(
-    pdk.Deck(layers=[layer], initial_view_state=pdk.ViewState(latitude=51.2, longitude=10.4, zoom=5.1),
-             tooltip={"text": "{name} ({state})\nRank {rank}\nScore {value}\nIn top 20: {rank_stability}"}),
-    height=620, alt=f"Map of German districts coloured by {kind} gap score in {year}; red means a larger gap",
+layer = pdk.Layer(
+    "ScatterplotLayer",
+    d,
+    get_position=["lon", "lat"],
+    get_fill_color=["r", "g", "b", 200],
+    get_radius="radius",
+    pickable=True,
+    stroked=True,
+    get_line_color=[255, 255, 255],
+    line_width_min_pixels=1,
 )
-st.caption("Circle colour: green = small gap, red = large gap. Circle size: required public capacity. "
-           "Positions are district centroids (approximate).")
+st.pydeck_chart(
+    pdk.Deck(
+        layers=[layer],
+        initial_view_state=pdk.ViewState(latitude=51.2, longitude=10.4, zoom=5.1),
+        tooltip={"text": "{name} ({state})\nRank {rank}\nScore {value}\nIn top 20: {rank_stability}"},
+    ),
+    height=620,
+    alt=f"Map of German districts coloured by {kind} gap score in {year}; red means a larger gap",
+)
+st.caption(
+    "Circle colour: green = small gap, red = large gap. Circle size: required public capacity. "
+    "Positions are district centroids (approximate)."
+)
 footer()

@@ -46,8 +46,7 @@ def public_demand(df: pd.DataFrame, weights: dict, demand_cfg: dict, method: Met
     out["public_share"] = np.clip(w["base_public_share"] + w["apartment_uplift"] * apt, 0.05, 0.95)
     cf = 1 + w["commuter_weight"] * out["net_commuter_ratio"] if method.commuting else 1.0
     out["commuter_factor"] = np.clip(cf, 0.5, 2.0)
-    out["public_kwh"] = (out["ev"] * out["equiv_ratio"] * demand_cfg["kwh_per_ev_year"]
-                         * out["public_share"] * out["commuter_factor"])
+    out["public_kwh"] = out["ev"] * out["equiv_ratio"] * demand_cfg["kwh_per_ev_year"] * out["public_share"] * out["commuter_factor"]
     ac_share = demand_cfg["ac_share"]
     out["req_ac_kw"] = out["public_kwh"] * ac_share / demand_cfg["ac_kwh_per_kw_year"]
     corr = 1 + w["corridor_dc_uplift"] * out["corridor_index"] if method.corridor else 1.0

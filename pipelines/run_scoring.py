@@ -1,6 +1,6 @@
 """Stage 6-9: demand estimate, AC/DC gap scores, rank stability, siting and scenarios.
 
-    python pipelines/run_scoring.py
+python pipelines/run_scoring.py
 """
 
 from __future__ import annotations
@@ -43,16 +43,48 @@ def main():
         s = s.merge(baseline_rankings(s), on="district_id")
         all_scores.append(s)
         base_rows.append(base)
-        log.info("scored %d: top 5 = %s", year, ", ".join(
-            s.nsmallest(5, "rank").merge(districts, on="district_id")["name"]))
+        log.info("scored %d: top 5 = %s", year, ", ".join(s.nsmallest(5, "rank").merge(districts, on="district_id")["name"]))
 
     scores = pd.concat(all_scores, ignore_index=True).merge(
-        districts[["district_id", "name", "state", "lat", "lon", "district_type"]], on="district_id")
-    keep = ["district_id", "name", "state", "lat", "lon", "district_type", "year", "ev_now", "ev", "population",
-            "apartment_share", "net_commuter_ratio", "corridor_index", "public_share", "public_kwh",
-            "req_ac_kw", "req_dc_kw", "ac_kw", "dc_kw", "ac_points", "dc_points", "gap_ac_kw", "gap_dc_kw",
-            "gap_ac", "gap_dc", "gap_score", "rank", "rank_stability", "rank_q10", "rank_q90",
-            "score_q10", "score_q90", "top_drivers", "baseline_a_rank", "baseline_b_rank"]
+        districts[["district_id", "name", "state", "lat", "lon", "district_type"]], on="district_id"
+    )
+    keep = [
+        "district_id",
+        "name",
+        "state",
+        "lat",
+        "lon",
+        "district_type",
+        "year",
+        "ev_now",
+        "ev",
+        "population",
+        "apartment_share",
+        "net_commuter_ratio",
+        "corridor_index",
+        "public_share",
+        "public_kwh",
+        "req_ac_kw",
+        "req_dc_kw",
+        "ac_kw",
+        "dc_kw",
+        "ac_points",
+        "dc_points",
+        "gap_ac_kw",
+        "gap_dc_kw",
+        "gap_ac",
+        "gap_dc",
+        "gap_score",
+        "rank",
+        "rank_stability",
+        "rank_q10",
+        "rank_q90",
+        "score_q10",
+        "score_q90",
+        "top_drivers",
+        "baseline_a_rank",
+        "baseline_b_rank",
+    ]
     scores[keep].to_parquet(artifacts / "gap_scores.parquet", index=False)
     pd.concat(base_rows, ignore_index=True).to_parquet(artifacts / "district_base.parquet", index=False)
 
@@ -66,9 +98,15 @@ def main():
     alloc = alloc[["name", "state", "district_id", "type", "chargers", "kw_added", "kwh_served", "cost_eur"]]
     alloc.to_parquet(artifacts / "budget_allocation.parquet", index=False)
     (artifacts / "budget_impact.json").write_text(json.dumps(imp, indent=2), encoding="utf-8")
-    log.info("budget of %d chargers -> %d districts, %.0f kW, %.1f M EUR; total gap %.0f -> %.0f kW",
-             imp["chargers"], imp["districts_served"], imp["kw_added"], imp["cost_eur"] / 1e6,
-             imp["total_gap_kw_before"], imp["total_gap_kw_after"])
+    log.info(
+        "budget of %d chargers -> %d districts, %.0f kW, %.1f M EUR; total gap %.0f -> %.0f kW",
+        imp["chargers"],
+        imp["districts_served"],
+        imp["kw_added"],
+        imp["cost_eur"] / 1e6,
+        imp["total_gap_kw_before"],
+        imp["total_gap_kw_after"],
+    )
 
     # --- precomputed scenarios ---
     base = with_forecast(ctx, fc, sy)
@@ -85,17 +123,31 @@ def main():
     for sid, kw in specs.items():
         _, after = run_scenario(base, weights, cfg["demand"], cfg["optimization"], **kw)
         a = after.set_index("district_id")
-        rows.append(pd.DataFrame({"scenario_id": sid, "district_id": a.index, "gap_before": ref.reindex(a.index).values,
-                                  "gap_after": a["gap_score"].values, "rank_after": a["rank"].values,
-                                  "gap_kw_after": (a["gap_ac_kw"].clip(lower=0) + a["gap_dc_kw"].clip(lower=0)).values}))
+        rows.append(
+            pd.DataFrame(
+                {
+                    "scenario_id": sid,
+                    "district_id": a.index,
+                    "gap_before": ref.reindex(a.index).values,
+                    "gap_after": a["gap_score"].values,
+                    "rank_after": a["rank"].values,
+                    "gap_kw_after": (a["gap_ac_kw"].clip(lower=0) + a["gap_dc_kw"].clip(lower=0)).values,
+                }
+            )
+        )
     sc = pd.concat(rows, ignore_index=True)
     sc.to_parquet(artifacts / "scenarios.parquet", index=False)
     log.info("scenarios:\n%s", sc.groupby("scenario_id")["gap_kw_after"].sum().round(0).to_string())
 
     with mlflow_run(cfg, "scoring", f"score-{sy}") as run:
         run.log_params({"score_year": sy, **weights["gap"], **weights["public_demand"], **cfg["demand"]})
-        run.log_metrics({"total_gap_kw": imp["total_gap_kw_before"], "gap_after_budget_kw": imp["total_gap_kw_after"],
-                         "budget_kw_added": imp["kw_added"]})
+        run.log_metrics(
+            {
+                "total_gap_kw": imp["total_gap_kw_before"],
+                "gap_after_budget_kw": imp["total_gap_kw_after"],
+                "budget_kw_added": imp["kw_added"],
+            }
+        )
     return scores
 
 

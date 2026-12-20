@@ -11,8 +11,7 @@ import pandas as pd
 from chargegap.forecasting.baselines import log_trend_forecast
 
 
-def reconcile(district_fc: pd.DataFrame, history: pd.DataFrame, cutoff: int, horizons: list[int],
-              blend: float = 0.5) -> pd.DataFrame:
+def reconcile(district_fc: pd.DataFrame, history: pd.DataFrame, cutoff: int, horizons: list[int], blend: float = 0.5) -> pd.DataFrame:
     nat_hist = history[history["year"] <= cutoff].groupby("year", as_index=False)["ev"].sum()
     nat_hist["district_id"] = "DE"
     nat_fc = log_trend_forecast(nat_hist, cutoff, horizons).set_index("year")["q50"]

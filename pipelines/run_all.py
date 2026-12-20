@@ -1,7 +1,7 @@
 """Rebuild everything from the raw (or sample) files with one command.
 
-    python pipelines/run_all.py              # full rebuild
-    python pipelines/run_all.py --sample     # also regenerate the synthetic sample data first
+python pipelines/run_all.py              # full rebuild
+python pipelines/run_all.py --sample     # also regenerate the synthetic sample data first
 """
 
 from __future__ import annotations

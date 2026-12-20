@@ -30,8 +30,13 @@ def logistic_forecast(df: pd.DataFrame, cutoff: int, horizons: list[int], min_po
             if len(d) < min_points:
                 raise RuntimeError
             (cap, k, t0), _ = curve_fit(
-                _logistic, t, share, p0=[cap_guess, 0.6, cutoff + 3],
-                bounds=([cap_guess * 0.7, 0.05, cutoff - 10], [cap_guess * 1.3, 2.0, cutoff + 25]), maxfev=5000)
+                _logistic,
+                t,
+                share,
+                p0=[cap_guess, 0.6, cutoff + 3],
+                bounds=([cap_guess * 0.7, 0.05, cutoff - 10], [cap_guess * 1.3, 2.0, cutoff + 25]),
+                maxfev=5000,
+            )
             fit_last = _logistic(t[-1], cap, k, t0)
             scale = share[-1] / fit_last if fit_last > 0 else 1.0  # anchor on the last observation
             for h in horizons:
@@ -46,7 +51,7 @@ def ensemble(forecasts: list[pd.DataFrame]) -> pd.DataFrame:
     """Geometric mean of several q50 forecasts (P3.4)."""
     merged = forecasts[0][["district_id", "year"]].copy()
     logs = []
-    for i, f in enumerate(forecasts):
+    for _i, f in enumerate(forecasts):
         m = merged.merge(f[["district_id", "year", "q50"]], on=["district_id", "year"], how="left")
         logs.append(np.log(m["q50"].clip(lower=1)).to_numpy())
     merged["q50"] = np.exp(np.nanmean(np.vstack(logs), axis=0))

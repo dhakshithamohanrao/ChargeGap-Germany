@@ -7,7 +7,7 @@ import pandas as pd
 try:  # pandera >= 0.24 moved the pandas API
     import pandera.pandas as pa
 except ImportError:  # pragma: no cover
-    import pandera as pa
+    import pandera as pa  # type: ignore[no-redef]
 
 from pandera import Check, Column
 
@@ -36,8 +36,7 @@ registrations_schema = pa.DataFrameSchema(
         "total_vehicles": Column(int, Check.gt(0)),
     },
     checks=[
-        Check(lambda d: (d["bev_count"] + d["phev_count"] <= d["total_vehicles"]).all(),
-              error="EVs exceed total vehicles"),
+        Check(lambda d: (d["bev_count"] + d["phev_count"] <= d["total_vehicles"]).all(), error="EVs exceed total vehicles"),
     ],
     unique=["district_id", "period"],
 )

@@ -36,8 +36,9 @@ def capacity_outcome(feat: pd.DataFrame, cutoff: int, window: int, hit_quantile:
     added = kw[end] - kw[cutoff]
     rel = added / kw[cutoff].clip(lower=50)
     thr = rel.quantile(hit_quantile)
-    return pd.DataFrame({"district_id": rel.index, "capacity_added_kw": added.values,
-                         "relative_growth": rel.values, "hit": (rel >= thr).values})
+    return pd.DataFrame(
+        {"district_id": rel.index, "capacity_added_kw": added.values, "relative_growth": rel.values, "hit": (rel >= thr).values}
+    )
 
 
 def rankings_at(feat: pd.DataFrame, cutoff: int, cfg: dict, weights: dict, horizon: int = 2) -> dict[str, pd.Series]:
@@ -78,14 +79,29 @@ def retrospective(feat: pd.DataFrame, cfg: dict, weights: dict) -> tuple[pd.Data
                 rows.append(d.reset_index().assign(cutoff=c))
         # random ranking: expected hit rate over many shuffles
         rand = [outcome["hit"].to_numpy()[rng.permutation(len(outcome))[:k]].mean() for _ in range(2000)]
-        summary.append({"variant": "random", "cutoff": c, "top_k": k, "hit_rate": float(np.mean(rand)),
-                        "ci_low": float(np.quantile(rand, 0.025)), "ci_high": float(np.quantile(rand, 0.975))})
+        summary.append(
+            {
+                "variant": "random",
+                "cutoff": c,
+                "top_k": k,
+                "hit_rate": float(np.mean(rand)),
+                "ci_low": float(np.quantile(rand, 0.025)),
+                "ci_high": float(np.quantile(rand, 0.975)),
+            }
+        )
     bt = pd.concat(rows, ignore_index=True)[["district_id", "cutoff", "rank", "flagged", "capacity_added_kw", "relative_growth", "hit"]]
     return bt, pd.DataFrame(summary)
 
 
-def paired_difference(summary_rows: pd.DataFrame, feat: pd.DataFrame, cfg: dict, weights: dict,
-                      a: str = "method3_main", b: str = "baseline_a_evs_per_charger", n: int = 2000) -> dict:
+def paired_difference(
+    summary_rows: pd.DataFrame,
+    feat: pd.DataFrame,
+    cfg: dict,
+    weights: dict,
+    a: str = "method3_main",
+    b: str = "baseline_a_evs_per_charger",
+    n: int = 2000,
+) -> dict:
     """Bootstrap the hit-rate difference a - b pooled over cut-offs (resampling districts)."""
     sp = cfg["splits"]
     k = sp["retro_top_k"]
@@ -95,15 +111,21 @@ def paired_difference(summary_rows: pd.DataFrame, feat: pd.DataFrame, cfg: dict,
         outcome = capacity_outcome(feat, c, sp["retro_window"], sp["retro_hit_quantile"]).set_index("district_id")
         ranks = rankings_at(feat, c, cfg, weights)
         pooled.append(outcome.join(ranks[a].rename("ra")).join(ranks[b].rename("rb")))
-    diffs = []
+    diff_list: list[float] = []
     for _ in range(n):
         ds = []
         for d in pooled:
-            s = d.sample(len(d), replace=True, random_state=int(rng.integers(1e9)))
+            s = d.sample(len(d), replace=True, random_state=int(rng.integers(1_000_000_000)))
             ta = s.nsmallest(k, "ra")["hit"].mean()
             tb = s.nsmallest(k, "rb")["hit"].mean()
             ds.append(ta - tb)
-        diffs.append(np.mean(ds))
-    diffs = np.array(diffs)
-    return {"a": a, "b": b, "mean_diff": float(diffs.mean()), "ci_low": float(np.quantile(diffs, 0.025)),
-            "ci_high": float(np.quantile(diffs, 0.975)), "p_value_a_not_better": float(np.mean(diffs <= 0))}
+        diff_list.append(float(np.mean(ds)))
+    diffs = np.array(diff_list)
+    return {
+        "a": a,
+        "b": b,
+        "mean_diff": float(diffs.mean()),
+        "ci_low": float(np.quantile(diffs, 0.025)),
+        "ci_high": float(np.quantile(diffs, 0.975)),
+        "p_value_a_not_better": float(np.mean(diffs <= 0)),
+    }

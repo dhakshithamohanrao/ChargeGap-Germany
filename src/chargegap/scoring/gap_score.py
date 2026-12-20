@@ -18,8 +18,7 @@ def _abs_scale(gap_kw: pd.Series, group: pd.Series | None) -> pd.Series:
     return (pos / mx.where(mx > 0)).fillna(0)
 
 
-def gap_scores(df: pd.DataFrame, weights: dict, demand_cfg: dict, method: Method = MAIN,
-               group: str | None = None) -> pd.DataFrame:
+def gap_scores(df: pd.DataFrame, weights: dict, demand_cfg: dict, method: Method = MAIN, group: str | None = None) -> pd.DataFrame:
     """Score every row. `group` (e.g. 'draw' or 'year') is the column inside which
     absolute gaps are scaled and ranks are computed."""
     g = weights["gap"]
@@ -28,10 +27,12 @@ def gap_scores(df: pd.DataFrame, weights: dict, demand_cfg: dict, method: Method
     out["gap_ac_kw"] = out["req_ac_kw"] - out["ac_kw"]
     out["gap_dc_kw"] = out["req_dc_kw"] - out["dc_kw"]
     if method.split:
-        out["gap_ac"] = (g["w_relative"] * (out["gap_ac_kw"] / out["req_ac_kw"]).clip(-1, 1)
-                         + g["w_absolute"] * _abs_scale(out["gap_ac_kw"], grp))
-        out["gap_dc"] = (g["w_relative"] * (out["gap_dc_kw"] / out["req_dc_kw"]).clip(-1, 1)
-                         + g["w_absolute"] * _abs_scale(out["gap_dc_kw"], grp))
+        out["gap_ac"] = g["w_relative"] * (out["gap_ac_kw"] / out["req_ac_kw"]).clip(-1, 1) + g["w_absolute"] * _abs_scale(
+            out["gap_ac_kw"], grp
+        )
+        out["gap_dc"] = g["w_relative"] * (out["gap_dc_kw"] / out["req_dc_kw"]).clip(-1, 1) + g["w_absolute"] * _abs_scale(
+            out["gap_dc_kw"], grp
+        )
         out["gap_score"] = g["w_ac"] * out["gap_ac"] + g["w_dc"] * out["gap_dc"]
     else:  # mixed kW, the "fast and slow mixed" mistake the blueprint warns about
         req = out["req_ac_kw"] + out["req_dc_kw"]
@@ -54,17 +55,21 @@ DRIVERS = {
 
 def top_drivers(df: pd.DataFrame, k: int = 3) -> pd.Series:
     """Plain-language top drivers: features where the district is furthest above the national middle."""
-    x = pd.DataFrame({
-        "ev_growth": df["ev"] / df["ev_now"],
-        "apartment_share": df["apartment_share"],
-        "net_commuter_ratio": df["net_commuter_ratio"],
-        "corridor_index": df["corridor_index"],
-        "low_ac_supply": -df["ac_kw"] / df["ev"],
-        "low_dc_supply": -df["dc_kw"] / df["ev"],
-    })
+    x = pd.DataFrame(
+        {
+            "ev_growth": df["ev"] / df["ev_now"],
+            "apartment_share": df["apartment_share"],
+            "net_commuter_ratio": df["net_commuter_ratio"],
+            "corridor_index": df["corridor_index"],
+            "low_ac_supply": -df["ac_kw"] / df["ev"],
+            "low_dc_supply": -df["dc_kw"] / df["ev"],
+        }
+    )
     z = (x - x.median()) / x.std(ddof=0).replace(0, 1)
-    return z.apply(lambda r: "; ".join(DRIVERS[c] for c in r.sort_values(ascending=False).index[:k] if r[c] > 0.25)
-                   or "No single dominant driver", axis=1)
+    return z.apply(
+        lambda r: "; ".join(DRIVERS[c] for c in r.sort_values(ascending=False).index[:k] if r[c] > 0.25) or "No single dominant driver",
+        axis=1,
+    )
 
 
 def baseline_rankings(df: pd.DataFrame) -> pd.DataFrame:

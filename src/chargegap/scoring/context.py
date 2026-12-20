@@ -4,8 +4,20 @@ from __future__ import annotations
 
 import pandas as pd
 
-CONTEXT_COLS = ["district_id", "ac_kw", "dc_kw", "ac_points", "dc_points", "apartment_share",
-                "net_commuter_ratio", "corridor_index", "population", "income", "ev_now", "equiv_ratio"]
+CONTEXT_COLS = [
+    "district_id",
+    "ac_kw",
+    "dc_kw",
+    "ac_points",
+    "dc_points",
+    "apartment_share",
+    "net_commuter_ratio",
+    "corridor_index",
+    "population",
+    "income",
+    "ev_now",
+    "equiv_ratio",
+]
 
 
 def context_at(feat: pd.DataFrame, cutoff: int) -> pd.DataFrame:

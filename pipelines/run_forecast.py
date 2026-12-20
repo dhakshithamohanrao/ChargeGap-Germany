@@ -1,6 +1,6 @@
 """Stage 5: rolling-origin backtest of all models, then the production forecast.
 
-    python pipelines/run_forecast.py
+python pipelines/run_forecast.py
 """
 
 from __future__ import annotations
@@ -39,20 +39,37 @@ def main():
         with mlflow_run(cfg, "forecasting", f"backtest-{model}") as run:
             run.log_params({"model": model, "cutoffs": cfg["splits"]["backtest_cutoffs"]})
             for r in d.itertuples():
-                run.log_metrics({"wape": r.wape, "mape": r.mape, "mae": r.mae,
-                                 **({"cov80": r.cov80, "cov90": r.cov90} if hasattr(r, "cov80") and r.cov80 == r.cov80 else {})},
-                                step=int(r.horizon))
+                run.log_metrics(
+                    {
+                        "wape": r.wape,
+                        "mape": r.mape,
+                        "mae": r.mae,
+                        **({"cov80": r.cov80, "cov90": r.cov90} if hasattr(r, "cov80") and r.cov80 == r.cov80 else {}),
+                    },
+                    step=int(r.horizon),
+                )
 
     choice = cfg["forecasting"].get("main_model", "auto")
     sel_table = None
     if choice == "auto":
         choice, sel_table = select_model(bt, cfg["splits"]["train_end"])
-        log.info("model selection on target years <= %d (test years untouched):\n%s",
-                 cfg["splits"]["train_end"], sel_table.round(3).to_string(index=False))
+        log.info(
+            "model selection on target years <= %d (test years untouched):\n%s",
+            cfg["splits"]["train_end"],
+            sel_table.round(3).to_string(index=False),
+        )
     log.info("production model: %s", choice)
-    (artifacts / "model_selection.json").write_text(json.dumps(
-        {"main_model": choice, "selection_window_end": cfg["splits"]["train_end"],
-         "table": sel_table.to_dict("records") if sel_table is not None else None}, indent=2), encoding="utf-8")
+    (artifacts / "model_selection.json").write_text(
+        json.dumps(
+            {
+                "main_model": choice,
+                "selection_window_end": cfg["splits"]["train_end"],
+                "table": sel_table.to_dict("records") if sel_table is not None else None,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     log.info("production forecast from cut-off %d for %s", last, cfg["years"]["forecast"])
     fcs = forecast_all(feat, last, horizons, cfg)

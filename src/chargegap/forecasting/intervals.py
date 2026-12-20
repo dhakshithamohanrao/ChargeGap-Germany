@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 
 
-
 def sample_paths(point: pd.DataFrame, residuals: np.ndarray, cutoff: int, n_draws: int, seed: int) -> pd.DataFrame:
     """Turn a median path into `n_draws` paths by adding resampled one-step residuals,
     accumulated over the horizon (errors compound year after year)."""

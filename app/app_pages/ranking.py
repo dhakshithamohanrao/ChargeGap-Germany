@@ -11,11 +11,28 @@ if states:
     d = d[d["state"].isin(states)]
 d = d.assign(rank_range=d["rank_q10"].round().astype(int).astype(str) + " to " + d["rank_q90"].round().astype(int).astype(str))
 st.dataframe(
-    d[["rank", "name", "state", "district_type", "gap_score", "gap_ac", "gap_dc", "rank_stability", "rank_range",
-       "baseline_a_rank", "top_drivers"]],
-    hide_index=True, height=640,
+    d[
+        [
+            "rank",
+            "name",
+            "state",
+            "district_type",
+            "gap_score",
+            "gap_ac",
+            "gap_dc",
+            "rank_stability",
+            "rank_range",
+            "baseline_a_rank",
+            "top_drivers",
+        ]
+    ],
+    hide_index=True,
+    height=640,
     column_config={
-        "rank": "Rank", "name": "District", "state": "State", "district_type": "Type",
+        "rank": "Rank",
+        "name": "District",
+        "state": "State",
+        "district_type": "Type",
         "gap_score": st.column_config.NumberColumn("Gap score", format="%.2f"),
         "gap_ac": st.column_config.NumberColumn("AC gap", format="%.2f"),
         "gap_dc": st.column_config.NumberColumn("DC gap", format="%.2f"),
@@ -26,6 +43,8 @@ st.dataframe(
     },
     alt=f"All districts ranked by public charging gap in {year}",
 )
-st.caption("Rank stability is the share of 400 forecast draws in which the district stays in the top 20. "
-           "Rank range is the 10th to 90th percentile rank across those draws.")
+st.caption(
+    "Rank stability is the share of 400 forecast draws in which the district stays in the top 20. "
+    "Rank range is the 10th to 90th percentile rank across those draws."
+)
 footer()

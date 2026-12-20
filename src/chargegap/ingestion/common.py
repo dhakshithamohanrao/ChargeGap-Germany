@@ -17,9 +17,7 @@ def source_dir(cfg: dict) -> Path:
 def read_csv(cfg: dict, name: str) -> pd.DataFrame:
     f = source_dir(cfg) / f"{name}.csv"
     if not f.exists():
-        raise FileNotFoundError(
-            f"{f} not found. Run `python scripts/make_sample_data.py` or put your download there."
-        )
+        raise FileNotFoundError(f"{f} not found. Run `python scripts/make_sample_data.py` or put your download there.")
     return pd.read_csv(f, dtype={"district_code": str, "district_id": str})
 
 

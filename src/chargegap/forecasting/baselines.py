@@ -13,10 +13,7 @@ def _history(df: pd.DataFrame, cutoff: int) -> pd.DataFrame:
 def naive_forecast(df: pd.DataFrame, cutoff: int, horizons: list[int]) -> pd.DataFrame:
     """EV stock stays at its last observed value."""
     last = _history(df, cutoff).groupby("district_id").tail(1)
-    rows = [
-        {"district_id": r.district_id, "year": cutoff + h, "q50": r.ev}
-        for r in last.itertuples() for h in horizons
-    ]
+    rows = [{"district_id": r.district_id, "year": cutoff + h, "q50": r.ev} for r in last.itertuples() for h in horizons]
     return pd.DataFrame(rows)
 
 
@@ -44,7 +41,7 @@ def log_trend_forecast(df: pd.DataFrame, cutoff: int, horizons: list[int], windo
         slope = np.polyfit(x, y, 1)[0] if len(d) >= 2 else 0.0
         level = y[-1]
         for h in horizons:
-            steps = sum(damping ** i for i in range(1, h + 1))
+            steps = sum(damping**i for i in range(1, h + 1))
             rows.append({"district_id": did, "year": cutoff + h, "q50": float(np.expm1(level + slope * steps))})
     return pd.DataFrame(rows)
 

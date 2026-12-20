@@ -123,9 +123,29 @@ MERGER_LAST_OLD_YEAR = 2016
 
 # Districts sitting on major motorway corridors (A1, A2, A3, A5, A7, A8, A9 ...)
 CORRIDOR = {
-    "03241", "03159", "03454", "05566", "05962", "06412", "06433", "06631",
-    "08115", "08118", "08425", "09184", "09161", "12061", "15090", "14625",
-    "13076", "01060", "03355", "06535", "16070", "09475", "07340",
+    "03241",
+    "03159",
+    "03454",
+    "05566",
+    "05962",
+    "06412",
+    "06433",
+    "06631",
+    "08115",
+    "08118",
+    "08425",
+    "09184",
+    "09161",
+    "12061",
+    "15090",
+    "14625",
+    "13076",
+    "01060",
+    "03355",
+    "06535",
+    "16070",
+    "09475",
+    "07340",
 }
 
 
@@ -146,18 +166,14 @@ def build_master(rng: np.random.Generator) -> pd.DataFrame:
                 "lon": lon,
                 "district_type": dtype,
                 "pop0": pop_k * 1000,
-                "apartment_share": float(
-                    np.clip(rng.normal(0.72 if urban else 0.32, 0.07), 0.12, 0.92)
-                ),
+                "apartment_share": float(np.clip(rng.normal(0.72 if urban else 0.32, 0.07), 0.12, 0.92)),
                 "income0": float(rng.normal(25500 if urban else 23800, 2200)),
                 "corridor": did in CORRIDOR,
             }
         )
     m = pd.DataFrame(rows)
     # Berlin, Hamburg and big cities are slightly richer; east German districts a bit poorer.
-    east = m["state"].isin(
-        ["Brandenburg", "Mecklenburg-Vorpommern", "Sachsen", "Sachsen-Anhalt", "Thüringen"]
-    )
+    east = m["state"].isin(["Brandenburg", "Mecklenburg-Vorpommern", "Sachsen", "Sachsen-Anhalt", "Thüringen"])
     m.loc[east, "income0"] -= 2500
     m.loc[m["district_id"].isin(["09184", "09188", "08115", "06412", "09162"]), "income0"] += 4500
     return m
@@ -200,10 +216,11 @@ def simulate(m: pd.DataFrame, rng: np.random.Generator):
         adt = rng.uniform(55000, 95000) if d.corridor else rng.uniform(15000, 45000)
 
         for i, y in enumerate(YEARS):
-            demo_rows.append((d.district_id, y, int(pop[i]), round(float(income[i]), 0),
-                              round(d.apartment_share + rng.normal(0, 0.004), 4)))
+            demo_rows.append(
+                (d.district_id, y, int(pop[i]), round(float(income[i]), 0), round(d.apartment_share + rng.normal(0, 0.004), 4))
+            )
             com_rows.append((d.district_id, y, int(in_com[i]), int(out_com[i])))
-            tr_rows.append((d.district_id, y, round(mw_km, 1), int(adt * (1.012 ** i) * rng.normal(1, 0.02))))
+            tr_rows.append((d.district_id, y, round(mw_km, 1), int(adt * (1.012**i) * rng.normal(1, 0.02))))
             reg_rows.append((d.district_id, y, int(bev[i]), int(phev[i]), int(total[i])))
 
         # --- supply: operators build where last year's public need exceeded supply ---
@@ -235,9 +252,16 @@ def simulate(m: pd.DataFrame, rng: np.random.Generator):
                     if did == MERGER_NEW and y <= MERGER_LAST_OLD_YEAR:
                         did = "03152" if rng.random() < MERGER_OLD["03152"] else "03156"
                     ch_rows.append(
-                        (f"CP{charger_id:06d}", did, date.date().isoformat(), p, plug,
-                         str(rng.choice(operators)),
-                         round(d.lat + rng.normal(0, 0.06), 5), round(d.lon + rng.normal(0, 0.08), 5))
+                        (
+                            f"CP{charger_id:06d}",
+                            did,
+                            date.date().isoformat(),
+                            p,
+                            plug,
+                            str(rng.choice(operators)),
+                            round(d.lat + rng.normal(0, 0.06), 5),
+                            round(d.lon + rng.normal(0, 0.08), 5),
+                        )
                     )
             ac_kw += n_ac * 22
             dc_kw += n_dc * 150
@@ -246,8 +270,9 @@ def simulate(m: pd.DataFrame, rng: np.random.Generator):
     demo = pd.DataFrame(demo_rows, columns=["district_code", "year", "population", "income_eur", "apartment_share"])
     com = pd.DataFrame(com_rows, columns=["district_code", "year", "in_commuters", "out_commuters"])
     tr = pd.DataFrame(tr_rows, columns=["district_code", "year", "motorway_km", "avg_daily_traffic"])
-    ch = pd.DataFrame(ch_rows, columns=["charger_id", "district_code", "commissioned_date", "power_kw",
-                                        "plug_type", "operator", "lat", "lon"])
+    ch = pd.DataFrame(
+        ch_rows, columns=["charger_id", "district_code", "commissioned_date", "power_kw", "plug_type", "operator", "lat", "lon"]
+    )
     return reg, demo, com, tr, ch
 
 
@@ -288,10 +313,8 @@ def main() -> None:
     ch = add_dirty_rows(ch, rng)
 
     m[["district_id", "name", "state", "lat", "lon", "district_type"]].to_csv(OUT / "districts.csv", index=False)
-    for name, df in {"registrations": reg, "demographics": demo, "commuting": com,
-                     "traffic": tr, "chargers": ch}.items():
-        df.sort_values([c for c in ("district_code", "year") if c in df.columns]).to_csv(
-            OUT / f"{name}.csv", index=False)
+    for name, df in {"registrations": reg, "demographics": demo, "commuting": com, "traffic": tr, "chargers": ch}.items():
+        df.sort_values([c for c in ("district_code", "year") if c in df.columns]).to_csv(OUT / f"{name}.csv", index=False)
     print(f"Sample data written to {OUT}")
     print(f"  districts: {len(m)}  chargers: {len(ch)}  registration rows: {len(reg)}")
 

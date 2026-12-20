@@ -16,8 +16,7 @@ import numpy as np
 import pandas as pd
 
 
-def allocate(scored: pd.DataFrame, opt: dict, demand_cfg: dict, budget: float | None = None,
-             budget_type: str = "count") -> pd.DataFrame:
+def allocate(scored: pd.DataFrame, opt: dict, demand_cfg: dict, budget: float | None = None, budget_type: str = "count") -> pd.DataFrame:
     budget = budget if budget is not None else opt["budget_chargers"]
     units = {
         "DC": (opt["dc_kw"], demand_cfg["dc_kwh_per_kw_year"], opt["cost_dc_eur"], "gap_dc_kw", "req_dc_kw"),
@@ -58,8 +57,7 @@ def allocate(scored: pd.DataFrame, opt: dict, demand_cfg: dict, budget: float | 
     rows = []
     for (d, t), n in alloc.items():
         kw, kwh, cost, _, _ = units[t]
-        rows.append({"district_id": d, "type": t, "chargers": n, "kw_added": n * kw,
-                     "kwh_served": n * kw * kwh, "cost_eur": n * cost})
+        rows.append({"district_id": d, "type": t, "chargers": n, "kw_added": n * kw, "kwh_served": n * kw * kwh, "cost_eur": n * cost})
     out = pd.DataFrame(rows, columns=["district_id", "type", "chargers", "kw_added", "kwh_served", "cost_eur"])
     return out
 

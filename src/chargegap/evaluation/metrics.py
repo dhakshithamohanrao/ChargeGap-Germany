@@ -30,8 +30,14 @@ def forecast_table(bt: pd.DataFrame) -> pd.DataFrame:
     """One row per model and horizon: WAPE, MAPE, MAE, and interval coverage where available."""
     rows = []
     for (model, h), d in bt.groupby(["model", "horizon"]):
-        r = {"model": model, "horizon": int(h), "n": len(d), "wape": wape(d.actual, d.q50),
-             "mape": mape(d.actual, d.q50), "mae": mae(d.actual, d.q50)}
+        r = {
+            "model": model,
+            "horizon": int(h),
+            "n": len(d),
+            "wape": wape(d.actual, d.q50),
+            "mape": mape(d.actual, d.q50),
+            "mae": mae(d.actual, d.q50),
+        }
         if "q10" in d and d["q10"].notna().all():
             r["cov80"] = coverage(d.actual, d.q10, d.q90)
             r["cov90"] = coverage(d.actual, d.q05, d.q95)

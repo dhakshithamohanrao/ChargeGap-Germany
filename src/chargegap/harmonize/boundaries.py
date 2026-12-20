@@ -27,9 +27,14 @@ def remap_codes(df: pd.DataFrame, mapping: dict, table: str, col: str = "distric
     return df, changes
 
 
-def aggregate_after_merge(df: pd.DataFrame, keys: list[str], sum_cols: list[str],
-                          wmean_cols: list[str] | None = None, weight: str | None = None,
-                          first_cols: list[str] | None = None) -> pd.DataFrame:
+def aggregate_after_merge(
+    df: pd.DataFrame,
+    keys: list[str],
+    sum_cols: list[str],
+    wmean_cols: list[str] | None = None,
+    weight: str | None = None,
+    first_cols: list[str] | None = None,
+) -> pd.DataFrame:
     """After remapping, sum counts and population-weight shares so keys are unique again."""
     wmean_cols = wmean_cols or []
     first_cols = first_cols or []

@@ -9,9 +9,17 @@ from chargegap.optimization.siting import allocate, apply_allocation
 from chargegap.scoring.gap_score import gap_scores
 
 
-def run_scenario(base: pd.DataFrame, weights: dict, demand_cfg: dict, opt: dict, *,
-                 ev_growth_mult: float = 1.0, add_dc: int = 0, add_ac: int = 0,
-                 placement: str = "optimal") -> tuple[pd.DataFrame, pd.DataFrame]:
+def run_scenario(
+    base: pd.DataFrame,
+    weights: dict,
+    demand_cfg: dict,
+    opt: dict,
+    *,
+    ev_growth_mult: float = 1.0,
+    add_dc: int = 0,
+    add_ac: int = 0,
+    placement: str = "optimal",
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """base: scoring context joined with the EV forecast (columns of context_at + ev).
 
     ev_growth_mult scales forecast growth on top of today's stock (1.2 = 20% faster growth;
@@ -30,8 +38,11 @@ def run_scenario(base: pd.DataFrame, weights: dict, demand_cfg: dict, opt: dict,
         for t, k, kw, cost in (("DC", add_dc, opt["dc_kw"], opt["cost_dc_eur"]), ("AC", add_ac, opt["ac_kw"], opt["cost_ac_eur"])):
             per = np.full(n, k // n)
             per[: k % n] += 1
-            rows += [{"district_id": d, "type": t, "chargers": int(c), "kw_added": int(c) * kw, "cost_eur": int(c) * cost}
-                     for d, c in zip(df["district_id"], per) if c]
+            rows += [
+                {"district_id": d, "type": t, "chargers": int(c), "kw_added": int(c) * kw, "cost_eur": int(c) * cost}
+                for d, c in zip(df["district_id"], per, strict=False)
+                if c
+            ]
         alloc = pd.DataFrame(rows)
     else:
         parts = []
