@@ -1,0 +1,165 @@
+{
+  "chargers": {
+    "columns": [
+      "charger_id",
+      "commissioned_date",
+      "district_id",
+      "lat",
+      "lon",
+      "operator",
+      "power_kw",
+      "type"
+    ],
+    "rows": 21914,
+    "numeric": {
+      "power_kw": {
+        "min": 11.0,
+        "max": 350.0,
+        "mean": 31.103814912841106,
+        "null_share": 0.0
+      },
+      "lat": {
+        "min": 47.29106,
+        "max": 54.51073,
+        "mean": 50.835381353928994,
+        "null_share": 0.0
+      },
+      "lon": {
+        "min": 5.88329,
+        "max": 14.54585,
+        "mean": 10.247106635484165,
+        "null_share": 0.0
+      }
+    }
+  },
+  "registrations": {
+    "columns": [
+      "bev_count",
+      "district_id",
+      "period",
+      "phev_count",
+      "total_vehicles"
+    ],
+    "rows": 780,
+    "numeric": {
+      "period": {
+        "min": 2015.0,
+        "max": 2024.0,
+        "mean": 2019.5,
+        "null_share": 0.0
+      },
+      "bev_count": {
+        "min": 5.0,
+        "max": 245858.0,
+        "mean": 6270.26282051282,
+        "null_share": 0.0
+      },
+      "phev_count": {
+        "min": 4.0,
+        "max": 145144.0,
+        "mean": 3927.9397435897436,
+        "null_share": 0.0
+      },
+      "total_vehicles": {
+        "min": 48360.0,
+        "max": 1975261.0,
+        "mean": 203082.99487179486,
+        "null_share": 0.0
+      }
+    }
+  },
+  "demographics": {
+    "columns": [
+      "apartment_share",
+      "district_id",
+      "income",
+      "population",
+      "year"
+    ],
+    "rows": 780,
+    "numeric": {
+      "year": {
+        "min": 2015.0,
+        "max": 2024.0,
+        "mean": 2019.5,
+        "null_share": 0.0
+      },
+      "population": {
+        "min": 78000.0,
+        "max": 3982399.0,
+        "mean": 388401.9897435897,
+        "null_share": 0.0
+      },
+      "income": {
+        "min": 18683.0,
+        "max": 39115.0,
+        "mean": 27175.43717948718,
+        "null_share": 0.0
+      },
+      "apartment_share": {
+        "min": 0.1754,
+        "max": 0.8744,
+        "mean": 0.5418617948717949,
+        "null_share": 0.0
+      }
+    }
+  },
+  "commuting": {
+    "columns": [
+      "district_id",
+      "in_commuters",
+      "out_commuters",
+      "year"
+    ],
+    "rows": 780,
+    "numeric": {
+      "year": {
+        "min": 2015.0,
+        "max": 2024.0,
+        "mean": 2019.5,
+        "null_share": 0.0
+      },
+      "in_commuters": {
+        "min": 7108.0,
+        "max": 998417.0,
+        "mean": 82061.11923076923,
+        "null_share": 0.0
+      },
+      "out_commuters": {
+        "min": 9218.0,
+        "max": 417737.0,
+        "mean": 48851.079487179486,
+        "null_share": 0.0
+      }
+    }
+  },
+  "traffic": {
+    "columns": [
+      "avg_daily_traffic",
+      "district_id",
+      "motorway_km",
+      "year"
+    ],
+    "rows": 780,
+    "numeric": {
+      "year": {
+        "min": 2015.0,
+        "max": 2024.0,
+        "mean": 2019.5,
+        "null_share": 0.0
+      },
+      "motorway_km": {
+        "min": 0.6,
+        "max": 86.1,
+        "mean": 26.826923076923077,
+        "null_share": 0.0
+      },
+      "avg_daily_traffic": {
+        "min": 14609.0,
+        "max": 102832.0,
+        "mean": 44789.670512820514,
+        "null_share": 0.0
+      }
+    }
+  }
+}

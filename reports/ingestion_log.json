@@ -1,0 +1,86 @@
+{
+  "dropped_rows": {
+    "exact duplicates": 25,
+    "duplicate charger_id": 0,
+    "unparseable date": 0,
+    "date after last observed year": 3,
+    "power missing or outside 1-400 kW": 19
+  },
+  "boundary_changes": [
+    {
+      "table": "chargers",
+      "old": "03152",
+      "new": "03159",
+      "rows": 4
+    },
+    {
+      "table": "chargers",
+      "old": "03156",
+      "new": "03159",
+      "rows": 1
+    },
+    {
+      "table": "registrations",
+      "old": "03152",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "registrations",
+      "old": "03156",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "demographics",
+      "old": "03152",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "demographics",
+      "old": "03156",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "commuting",
+      "old": "03152",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "commuting",
+      "old": "03156",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "traffic",
+      "old": "03152",
+      "new": "03159",
+      "rows": 2
+    },
+    {
+      "table": "traffic",
+      "old": "03156",
+      "new": "03159",
+      "rows": 2
+    }
+  ],
+  "drift": {
+    "chargers": [],
+    "registrations": [],
+    "demographics": [],
+    "commuting": [],
+    "traffic": []
+  },
+  "rows": {
+    "chargers": 21914,
+    "registrations": 780,
+    "demographics": 780,
+    "commuting": 780,
+    "traffic": 780
+  },
+  "districts": 78
+}
