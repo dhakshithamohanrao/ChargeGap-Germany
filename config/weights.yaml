@@ -1,0 +1,19 @@
+# Gap-score weights. Sensitivity analysis varies every value in "ranges".
+gap:
+  w_ac: 0.4            # weight of the AC gap
+  w_dc: 0.6            # weight of the DC (fast) gap
+  w_relative: 0.6      # share of required capacity that is missing
+  w_absolute: 0.4      # missing kW (min-max scaled)
+
+public_demand:
+  base_public_share: 0.18        # share of EV energy charged publicly with a house and garage
+  apartment_uplift: 0.45         # extra public share per unit apartment share
+  commuter_weight: 0.6           # net commuter inflow adds demand where people work
+  corridor_dc_uplift: 0.6        # extra DC need on motorway corridors (scaled by corridor index)
+
+ranges:
+  w_ac: [0.2, 0.4, 0.6]
+  w_relative: [0.4, 0.6, 0.8]
+  apartment_uplift: [0.3, 0.45, 0.6]
+  commuter_weight: [0.3, 0.6, 0.9]
+  corridor_dc_uplift: [0.3, 0.6, 0.9]
