@@ -1,0 +1,77 @@
+# ChargeGap Germany - main configuration
+project: chargegap
+seed: 42
+
+paths:
+  sample: data/sample          # committed sample data (used when data/raw is empty)
+  raw: data/raw                # your own downloads (git-ignored)
+  interim: data/interim
+  processed: data/processed
+  labelled: data/labelled
+  artifacts: data/artifacts
+  models: models
+  reports: reports
+
+# "sample" reads data/sample; "raw" reads data/raw (same file layouts)
+data_source: sample
+
+years:
+  first: 2015
+  last_observed: 2024
+  forecast: [2025, 2026, 2027, 2028]
+
+splits:
+  train_end: 2021              # fit and tune on years <= train_end
+  test_years: [2022, 2023, 2024]
+  backtest_cutoffs: [2019, 2020, 2021, 2022, 2023]
+  validation_cutoff: 2018            # weights are checked here, never on the test cut-offs
+  retro_cutoffs: [2019, 2020, 2021]   # rank with data <= cutoff ...
+  retro_window: 3                     # ... then measure capacity added in the next N years
+  retro_top_k: 15
+  retro_hit_quantile: 0.6             # "meaningful": relative kW growth above this quantile
+
+drift:
+  fail_on_drift: true           # stop the run when a new download looks very different
+  update_reference: false       # set true once to accept a new reference profile
+
+forecasting:
+  main_model: auto              # auto = lowest WAPE on target years <= splits.train_end; or a model name
+  min_history: 3
+  growth_cap: 1.5               # cap on yearly growth for baselines
+  n_draws: 400                  # sample paths for intervals and rank stability
+  lgbm:
+    n_estimators: 300
+    learning_rate: 0.03
+    num_leaves: 7
+    min_child_samples: 15
+    subsample: 0.9
+    subsample_freq: 1
+    colsample_bytree: 0.9
+    verbose: -1
+
+demand:
+  phev_weight: 0.5              # a PHEV needs about half the public energy of a BEV
+  kwh_per_ev_year: 2500         # yearly charging energy per EV
+  ac_share: 0.6                 # share of public energy delivered by AC
+  ac_kwh_per_kw_year: 1500      # yearly energy one AC kW can deliver at target utilisation
+  dc_kwh_per_kw_year: 4000
+
+scoring:
+  score_year: 2026
+  top_n: 20
+
+optimization:
+  budget_chargers: 100
+  ac_kw: 22
+  dc_kw: 150
+  cost_ac_eur: 12000
+  cost_dc_eur: 120000
+
+mlflow:
+  enabled: true
+  tracking_uri: sqlite:///mlflow.db
+  experiments:
+    baselines: chargegap-baselines
+    forecasting: chargegap-forecasting
+    scoring: chargegap-scoring
+    evaluation: chargegap-evaluation

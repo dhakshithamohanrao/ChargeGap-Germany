@@ -1,0 +1,29 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+.streamlit/secrets.toml
+
+# data (sample data and small artifacts ARE committed)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# tracking and models
+mlruns/
+mlartifacts/
+mlflow.db
+models/*
+!models/.gitkeep
+
+# tooling
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/

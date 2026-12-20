@@ -1,0 +1,2 @@
+# Everything needed to rebuild the pipeline, run tests and track experiments
+-e .[dev,api]
