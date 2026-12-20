@@ -1,0 +1,6 @@
+district_id,year_from,cause,note
+09161,2021,fleet purchase,Large employer electrified its company fleet (one-off jump in BEV stock)
+08115,2022,fleet purchase,Company car fleet switched to BEV
+05112,2020,data error,Registration count for 2020 looks misreported (spike then drop back)
+03159,2015,boundary issue,District formed by the 2016 merger of 03152 and 03156; early years rebuilt from predecessors
+*,2024,policy change,Federal purchase subsidy (Umweltbonus) ended in December 2023; 2024 BEV growth slowed nationally

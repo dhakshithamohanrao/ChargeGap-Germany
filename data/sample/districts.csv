@@ -1,0 +1,79 @@
+district_id,name,state,lat,lon,district_type
+01002,Kiel,Schleswig-Holstein,54.32,10.13,urban
+01003,Lübeck,Schleswig-Holstein,53.87,10.69,urban
+01058,Rendsburg-Eckernförde,Schleswig-Holstein,54.3,9.7,rural
+01060,Segeberg,Schleswig-Holstein,53.94,10.3,rural
+02000,Hamburg,Hamburg,53.55,10.0,urban
+03241,Region Hannover,Niedersachsen,52.37,9.73,urban
+03101,Braunschweig,Niedersachsen,52.27,10.52,urban
+03159,Göttingen,Niedersachsen,51.54,9.93,rural
+03403,Oldenburg (Oldb),Niedersachsen,53.14,8.21,urban
+03355,Lüneburg,Niedersachsen,53.25,10.41,rural
+03459,Osnabrück (Landkreis),Niedersachsen,52.35,7.95,rural
+03454,Emsland,Niedersachsen,52.7,7.3,rural
+04011,Bremen,Bremen,53.08,8.8,urban
+05111,Düsseldorf,Nordrhein-Westfalen,51.23,6.78,urban
+05112,Duisburg,Nordrhein-Westfalen,51.43,6.76,urban
+05113,Essen,Nordrhein-Westfalen,51.46,7.01,urban
+05315,Köln,Nordrhein-Westfalen,50.94,6.96,urban
+05314,Bonn,Nordrhein-Westfalen,50.73,7.1,urban
+05913,Dortmund,Nordrhein-Westfalen,51.51,7.47,urban
+05515,Münster,Nordrhein-Westfalen,51.96,7.63,urban
+05711,Bielefeld,Nordrhein-Westfalen,52.02,8.53,urban
+05334,Städteregion Aachen,Nordrhein-Westfalen,50.78,6.08,urban
+05566,Steinfurt,Nordrhein-Westfalen,52.15,7.45,rural
+05962,Märkischer Kreis,Nordrhein-Westfalen,51.25,7.7,rural
+05370,Heinsberg,Nordrhein-Westfalen,51.06,6.1,rural
+06412,Frankfurt am Main,Hessen,50.11,8.68,urban
+06414,Wiesbaden,Hessen,50.08,8.24,urban
+06411,Darmstadt,Hessen,49.87,8.65,urban
+06611,Kassel,Hessen,51.31,9.48,urban
+06433,Groß-Gerau,Hessen,49.92,8.48,rural
+06535,Vogelsbergkreis,Hessen,50.6,9.25,rural
+06631,Fulda,Hessen,50.55,9.68,rural
+07315,Mainz,Rheinland-Pfalz,49.99,8.25,urban
+07211,Trier,Rheinland-Pfalz,49.75,6.64,urban
+07131,Ahrweiler,Rheinland-Pfalz,50.54,7.1,rural
+07340,Südwestpfalz,Rheinland-Pfalz,49.2,7.6,rural
+08111,Stuttgart,Baden-Württemberg,48.78,9.18,urban
+08212,Karlsruhe,Baden-Württemberg,49.01,8.4,urban
+08221,Heidelberg,Baden-Württemberg,49.4,8.67,urban
+08222,Mannheim,Baden-Württemberg,49.49,8.47,urban
+08311,Freiburg im Breisgau,Baden-Württemberg,47.99,7.85,urban
+08115,Böblingen,Baden-Württemberg,48.68,9.0,rural
+08118,Ludwigsburg,Baden-Württemberg,48.9,9.19,rural
+08425,Alb-Donau-Kreis,Baden-Württemberg,48.4,9.8,rural
+08337,Waldshut,Baden-Württemberg,47.65,8.2,rural
+09162,München,Bayern,48.14,11.58,urban
+09184,München (Landkreis),Bayern,48.05,11.65,rural
+09564,Nürnberg,Bayern,49.45,11.08,urban
+09761,Augsburg,Bayern,48.37,10.9,urban
+09362,Regensburg,Bayern,49.01,12.1,urban
+09161,Ingolstadt,Bayern,48.76,11.42,urban
+09663,Würzburg,Bayern,49.79,9.95,urban
+09188,Starnberg,Bayern,47.99,11.34,rural
+09272,Freyung-Grafenau,Bayern,48.85,13.5,rural
+09475,Hof (Landkreis),Bayern,50.3,11.9,rural
+09780,Oberallgäu,Bayern,47.5,10.3,rural
+10041,Regionalverband Saarbrücken,Saarland,49.23,7.0,urban
+11000,Berlin,Berlin,52.52,13.4,urban
+12054,Potsdam,Brandenburg,52.4,13.06,urban
+12063,Havelland,Brandenburg,52.6,12.7,rural
+12073,Uckermark,Brandenburg,53.1,13.85,rural
+12061,Dahme-Spreewald,Brandenburg,52.0,13.7,rural
+13003,Rostock,Mecklenburg-Vorpommern,54.09,12.13,urban
+13075,Vorpommern-Greifswald,Mecklenburg-Vorpommern,53.8,13.7,rural
+13076,Ludwigslust-Parchim,Mecklenburg-Vorpommern,53.4,11.5,rural
+14612,Dresden,Sachsen,51.05,13.74,urban
+14713,Leipzig,Sachsen,51.34,12.37,urban
+14511,Chemnitz,Sachsen,50.83,12.92,urban
+14521,Erzgebirgskreis,Sachsen,50.6,12.9,rural
+14625,Bautzen,Sachsen,51.2,14.3,rural
+15002,Halle (Saale),Sachsen-Anhalt,51.48,11.97,urban
+15003,Magdeburg,Sachsen-Anhalt,52.13,11.63,urban
+15081,Altmarkkreis Salzwedel,Sachsen-Anhalt,52.75,11.2,rural
+15090,Stendal,Sachsen-Anhalt,52.6,11.85,rural
+16051,Erfurt,Thüringen,50.98,11.03,urban
+16053,Jena,Thüringen,50.93,11.59,urban
+16061,Eichsfeld,Thüringen,51.4,10.2,rural
+16070,Ilm-Kreis,Thüringen,50.7,10.9,rural

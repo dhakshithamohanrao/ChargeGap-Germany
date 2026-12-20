@@ -1,0 +1,13 @@
+# Mapping of old district codes (AGS, 5 digits) to the reference boundary set.
+reference_year: 2024
+changes:
+  - old: "03152"
+    new: "03159"
+    type: merge
+    effective: 2016-11-01
+    note: Landkreis Göttingen (old) merged with Osterode am Harz into the new Landkreis Göttingen
+  - old: "03156"
+    new: "03159"
+    type: merge
+    effective: 2016-11-01
+    note: Landkreis Osterode am Harz merged into the new Landkreis Göttingen
