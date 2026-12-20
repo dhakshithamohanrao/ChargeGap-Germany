@@ -1,6 +1,6 @@
 """Stage 1-2: ingest raw files, validate, harmonize boundaries, write master tables.
 
-    python pipelines/run_ingestion.py
+python pipelines/run_ingestion.py
 """
 
 from __future__ import annotations
@@ -27,10 +27,7 @@ log = get_logger("pipeline.ingestion")
 def supply_by_year(chargers: pd.DataFrame, districts: pd.DataFrame, years: list[int]) -> pd.DataFrame:
     """Cumulative AC/DC capacity per district at the end of each year."""
     c = chargers.assign(year=chargers["commissioned_date"].dt.year)
-    added = (
-        c.pivot_table(index=["district_id", "year"], columns="type", values="power_kw",
-                      aggfunc=["sum", "count"], fill_value=0)
-    )
+    added = c.pivot_table(index=["district_id", "year"], columns="type", values="power_kw", aggfunc=["sum", "count"], fill_value=0)
     added.columns = [f"{'kw' if a == 'sum' else 'n'}_{t.lower()}" for a, t in added.columns]
     grid = pd.MultiIndex.from_product([districts["district_id"], years], names=["district_id", "year"])
     added = added.reindex(grid, fill_value=0)
@@ -59,11 +56,16 @@ def main() -> dict:
 
     # --- harmonize to the reference boundary set ---
     changes = []
-    chargers, ch = remap_codes(chargers, mapping, "chargers"); changes += ch
-    regs, ch = remap_codes(regs, mapping, "registrations"); changes += ch
-    demo, ch = remap_codes(demo, mapping, "demographics"); changes += ch
-    com, ch = remap_codes(com, mapping, "commuting"); changes += ch
-    tr, ch = remap_codes(tr, mapping, "traffic"); changes += ch
+    chargers, ch = remap_codes(chargers, mapping, "chargers")
+    changes += ch
+    regs, ch = remap_codes(regs, mapping, "registrations")
+    changes += ch
+    demo, ch = remap_codes(demo, mapping, "demographics")
+    changes += ch
+    com, ch = remap_codes(com, mapping, "commuting")
+    changes += ch
+    tr, ch = remap_codes(tr, mapping, "traffic")
+    changes += ch
 
     regs = aggregate_after_merge(regs, ["district_id", "period"], ["bev_count", "phev_count", "total_vehicles"])
     demo = aggregate_after_merge(demo, ["district_id", "year"], ["population"], ["income", "apartment_share"], "population")
@@ -106,8 +108,13 @@ def main() -> dict:
         t.to_parquet(interim / f"{name}.parquet", index=False)
     supply.to_parquet(interim / "supply.parquet", index=False)
 
-    report = {"dropped_rows": dropped, "boundary_changes": changes, "drift": drift,
-              "rows": {k: int(len(v)) for k, v in tables.items()}, "districts": int(len(districts))}
+    report = {
+        "dropped_rows": dropped,
+        "boundary_changes": changes,
+        "drift": drift,
+        "rows": {k: int(len(v)) for k, v in tables.items()},
+        "districts": int(len(districts)),
+    }
     (reports / "ingestion_log.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     log.info("wrote master tables to %s", interim)
     return report

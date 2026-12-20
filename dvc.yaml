@@ -1,0 +1,31 @@
+# Data versioning (P4.1). With DVC installed (pip install dvc), `dvc repro` reruns only the stages
+# whose inputs changed, and `dvc add data/raw` versions your real downloads outside git.
+stages:
+  ingestion:
+    cmd: python pipelines/run_ingestion.py
+    deps: [pipelines/run_ingestion.py, src/chargegap/ingestion, src/chargegap/harmonize, data/sample, config/districts.yaml]
+    outs: [data/interim]
+  features:
+    cmd: python pipelines/run_features.py
+    deps: [pipelines/run_features.py, src/chargegap/features, data/interim]
+    outs: [data/processed/features.parquet]
+  forecast:
+    cmd: python pipelines/run_forecast.py
+    deps: [pipelines/run_forecast.py, src/chargegap/forecasting, data/processed/features.parquet, config/config.yaml]
+    outs:
+      - data/processed/forecast_backtest.parquet
+      - data/processed/forecast_draws.parquet
+      - data/artifacts/forecasts.parquet:
+          cache: false
+  scoring:
+    cmd: python pipelines/run_scoring.py
+    deps: [pipelines/run_scoring.py, src/chargegap/scoring, src/chargegap/optimization, data/artifacts/forecasts.parquet, config/weights.yaml]
+    outs:
+      - data/artifacts/gap_scores.parquet:
+          cache: false
+  evaluation:
+    cmd: python pipelines/run_evaluation.py
+    deps: [pipelines/run_evaluation.py, src/chargegap/evaluation, data/artifacts/gap_scores.parquet]
+    outs:
+      - reports/results.md:
+          cache: false

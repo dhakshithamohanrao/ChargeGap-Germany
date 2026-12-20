@@ -17,8 +17,15 @@ def profile(df: pd.DataFrame) -> dict:
     return {
         "columns": sorted(map(str, df.columns)),
         "rows": int(len(df)),
-        "numeric": {c: {"min": float(num[c].min()), "max": float(num[c].max()), "mean": float(num[c].mean()),
-                        "null_share": float(num[c].isna().mean())} for c in num.columns},
+        "numeric": {
+            c: {
+                "min": float(num[c].min()),
+                "max": float(num[c].max()),
+                "mean": float(num[c].mean()),
+                "null_share": float(num[c].isna().mean()),
+            }
+            for c in num.columns
+        },
     }
 
 

@@ -1,0 +1,33 @@
+name: Monthly refresh
+
+# Rebuilds data, models, scores and evaluation once a month. The drift checks in
+# run_ingestion fail the run when a new download looks very different from the reference.
+on:
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      CHARGEGAP_NO_MLFLOW: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Rebuild (fails on data drift)
+        run: python pipelines/run_all.py
+      - run: pytest
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/artifacts reports
+          git diff --cached --quiet || git commit -m "Monthly refresh of artifacts" && git push
